@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>권마인 | 구름미디어 대표</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#0f1f17',
+              900: '#172a1e',
+              800: '#1e3628',
+              700: '#243d30',
+              600: '#2d4a3a',
+            },
+            cream: '#F5EDE0',
+            orange: '#E8602A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #172a1e; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .marquee-track { display: flex; gap: 3rem; animation: marquee 18s linear infinite; white-space: nowrap; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .card-hover { transition: transform .3s ease, box-shadow .3s ease; }
+    .card-hover:hover { transform: translateY(-6px); }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #172a1e; }
+    ::-webkit-scrollbar-thumb { background: #E8602A; border-radius: 9999px; }
+  </style>
+</head>
+<body class="font-sans text-cream antialiased overflow-x-hidden">
+
+  <!-- ───── NAV ───── -->
+  <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between">
+      <a href="#" class="font-display font-black text-2xl tracking-tight text-cream">
+        마인<span class="text-orange">.</span>
+      </a>
+      <nav class="hidden md:flex gap-10 text-sm font-medium text-cream/70">
+        <a href="#about"    class="hover:text-cream transition">소개</a>
+        <a href="#skills"   class="hover:text-cream transition">기술</a>
+        <a href="#projects" class="hover:text-cream transition">콘텐츠</a>
+        <a href="#contact"  class="hover:text-cream transition">연락처</a>
+      </nav>
+      <a href="mailto:inaekwon1@gmail.com"
+         class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-orange text-white text-sm font-semibold hover:bg-orange/90 transition">
+        연락하기
+      </a>
+      <button id="menu-btn" class="md:hidden p-1 flex flex-col gap-1.5" aria-label="메뉴">
+        <span class="w-6 h-0.5 bg-cream"></span>
+        <span class="w-6 h-0.5 bg-cream"></span>
+        <span class="w-6 h-0.5 bg-cream"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-forest-800/95 backdrop-blur px-6 pb-6 flex flex-col gap-4 text-cream/80 font-medium text-sm">
+      <a href="#about"    class="hover:text-cream">소개</a>
+      <a href="#skills"   class="hover:text-cream">기술</a>
+      <a href="#projects" class="hover:text-cream">콘텐츠</a>
+      <a href="#contact"  class="hover:text-cream">연락처</a>
+    </div>
+  </header>
+
+  <!-- ───── HERO ───── -->
+  <section class="min-h-screen relative flex flex-col justify-center pt-24 pb-10 px-6 md:px-10 overflow-hidden">
+    <!-- decorative blobs -->
+    <div class="absolute top-20 right-10 w-64 h-64 bg-orange/10 rounded-full blur-[80px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-forest-950/60 rounded-full blur-[100px] pointer-events-none"></div>
+    <!-- asterisk deco -->
+    <div class="absolute top-32 right-[12%] text-orange/30 text-6xl font-black select-none animate-spin" style="animation-duration:20s;">✳</div>
+    <div class="absolute bottom-24 left-[8%] text-cream/10 text-4xl font-black select-none animate-spin" style="animation-duration:30s;animation-direction:reverse;">✳</div>
+
+    <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-10 items-center">
+      <!-- LEFT: text -->
+      <div>
+        <!-- tag -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange/40 text-orange text-xs font-semibold tracking-widest uppercase mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-orange animate-pulse"></span>
+          유튜버 &amp; 블로거
+        </div>
+
+        <h1 class="font-display font-black leading-none mb-3" style="font-size: clamp(3.5rem, 9vw, 7rem); color:#F5EDE0;">
+          권<br/>마인
+        </h1>
+        <p class="text-orange font-bold text-xl md:text-2xl mb-6 tracking-wide">구름미디어 대표</p>
+
+        <p class="text-cream/60 text-base md:text-lg leading-relaxed max-w-md mb-10">
+          영상과 글로 세상과 소통하는 크리에이터.<br/>
+          일상 속 작은 발견을 콘텐츠로 담아냅니다.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mb-14">
+          <a href="#projects"
+             class="px-7 py-3.5 bg-orange text-white rounded-full font-semibold hover:bg-orange/90 transition shadow-lg shadow-orange/20">
+            콘텐츠 보기
+          </a>
+          <a href="#contact"
+             class="px-7 py-3.5 border border-cream/20 text-cream rounded-full font-semibold hover:border-cream/50 transition">
+            연락하기
+          </a>
+        </div>
+
+        <!-- mini stats -->
+        <div class="flex gap-10">
+          <div>
+            <div class="text-3xl font-black text-cream">YouTube</div>
+            <div class="text-cream/50 text-sm mt-1">채널 운영</div>
+          </div>
+          <div class="w-px bg-cream/10"></div>
+          <div>
+            <div class="text-3xl font-black text-cream">Blog</div>
+            <div class="text-cream/50 text-sm mt-1">글 & 에세이</div>
+          </div>
+          <div class="w-px bg-cream/10"></div>
+          <div>
+            <div class="text-3xl font-black text-cream">Web</div>
+            <div class="text-cream/50 text-sm mt-1">직접 제작</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: illustration -->
+      <div class="flex justify-center lg:justify-end">
+        <div class="relative">
+          <!-- outer ring decoration -->
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-orange/20 scale-110 animate-spin" style="animation-duration:40s;"></div>
+          <!-- circle frame -->
+          <div class="w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-orange/30 overflow-hidden relative shadow-2xl shadow-forest-950/80">
+            <img src="profile.png" alt="권마인 프로필" class="w-full h-full object-cover object-top" />
+          </div>
+
+          <!-- floating badges -->
+          <div class="absolute -bottom-4 -left-6 px-4 py-2.5 rounded-2xl bg-orange text-white text-sm font-bold shadow-lg shadow-orange/30 rotate-[-3deg]">
+            유튜버 🎬
+          </div>
+          <div class="absolute -top-2 -right-6 px-4 py-2.5 rounded-2xl bg-forest-700 border border-cream/20 text-cream text-sm font-bold shadow-lg rotate-[4deg]">
+            블로거 ✍️
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-cream/30 text-xs">
+      <span class="tracking-widest uppercase text-[10px]">scroll</span>
+      <div class="w-0.5 h-10 bg-gradient-to-b from-cream/30 to-transparent animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- ───── MARQUEE ───── -->
+  <div class="border-y border-cream/10 bg-orange/10 py-4 overflow-hidden">
+    <div class="marquee-track text-cream/50 text-sm font-medium uppercase tracking-widest">
+      <span>유튜브 콘텐츠</span><span class="text-orange">✦</span>
+      <span>블로그 글쓰기</span><span class="text-orange">✦</span>
+      <span>구름미디어</span><span class="text-orange">✦</span>
+      <span>HTML & CSS</span><span class="text-orange">✦</span>
+      <span>스토리텔링</span><span class="text-orange">✦</span>
+      <span>콘텐츠 제작</span><span class="text-orange">✦</span>
+      <span>유튜브 콘텐츠</span><span class="text-orange">✦</span>
+      <span>블로그 글쓰기</span><span class="text-orange">✦</span>
+      <span>구름미디어</span><span class="text-orange">✦</span>
+      <span>HTML & CSS</span><span class="text-orange">✦</span>
+      <span>스토리텔링</span><span class="text-orange">✦</span>
+      <span>콘텐츠 제작</span><span class="text-orange">✦</span>
+    </div>
+  </div>
+
+  <!-- ───── ABOUT ───── -->
+  <section id="about" class="py-28 px-6 md:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-orange font-semibold tracking-widest text-xs uppercase mb-4">About Me</p>
+          <h2 class="font-display font-black text-4xl md:text-5xl text-cream leading-tight mb-6">
+            저는 이런<br/><span class="text-orange">사람</span>이에요
+          </h2>
+          <p class="text-cream/60 text-lg leading-relaxed mb-5">
+            일상의 소소한 이야기부터 유익한 정보까지, <span class="text-cream font-medium">영상과 글</span>로 다양한 콘텐츠를 만들고 있습니다.
+          </p>
+          <p class="text-cream/60 text-lg leading-relaxed mb-5">
+            보는 사람이 편안하고 즐겁게 볼 수 있는 콘텐츠를 추구합니다. 꾸준함과 진정성이 가장 중요하다고 생각해요.
+          </p>
+          <p class="text-cream/60 text-lg leading-relaxed mb-10">
+            HTML과 CSS도 직접 공부하며 나만의 공간을 만들어가고 있습니다.
+          </p>
+          <a href="#contact"
+             class="inline-flex items-center gap-2 px-7 py-3.5 bg-orange text-white rounded-full font-semibold hover:bg-orange/90 transition shadow-lg shadow-orange/20">
+            메일 보내기 →
+          </a>
+        </div>
+
+        <!-- about info cards -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2 p-6 rounded-3xl bg-forest-700 border border-cream/10">
+            <div class="text-orange text-3xl mb-3">🎬</div>
+            <h3 class="font-bold text-xl text-cream mb-2">구름미디어 대표</h3>
+            <p class="text-cream/50 text-sm leading-relaxed">유튜브 채널과 블로그를 운영하며 일상과 정보를 콘텐츠로 담아내고 있습니다.</p>
+          </div>
+          <div class="p-5 rounded-3xl bg-forest-700 border border-cream/10">
+            <div class="text-2xl mb-2">✍️</div>
+            <h3 class="font-semibold text-cream mb-1">블로거</h3>
+            <p class="text-cream/50 text-xs leading-relaxed">리뷰, 에세이, 일상 기록</p>
+          </div>
+          <div class="p-5 rounded-3xl bg-orange/15 border border-orange/30">
+            <div class="text-2xl mb-2">💻</div>
+            <h3 class="font-semibold text-cream mb-1">웹 제작</h3>
+            <p class="text-cream/50 text-xs leading-relaxed">HTML & CSS로 직접 구현</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── SKILLS ───── -->
+  <section id="skills" class="py-28 px-6 md:px-10 bg-forest-950">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="text-orange font-semibold tracking-widest text-xs uppercase mb-4">Skills</p>
+        <h2 class="font-display font-black text-4xl md:text-5xl text-cream">보유 기술</h2>
+      </div>
+
+      <div class="reveal grid grid-cols-2 md:grid-cols-3 gap-5">
+        <div class="card-hover group p-6 rounded-3xl bg-forest-800 border border-cream/10 hover:border-orange/40 transition-all">
+          <div class="text-4xl mb-4">🌐</div>
+          <h3 class="font-bold text-cream text-lg mb-1">HTML</h3>
+          <p class="text-cream/40 text-sm mb-4">웹 구조 마크업</p>
+          <div class="h-1 rounded-full bg-cream/10 overflow-hidden">
+            <div class="h-full bg-orange rounded-full" style="width:70%"></div>
+          </div>
+        </div>
+        <div class="card-hover group p-6 rounded-3xl bg-forest-800 border border-cream/10 hover:border-orange/40 transition-all">
+          <div class="text-4xl mb-4">🎨</div>
+          <h3 class="font-bold text-cream text-lg mb-1">CSS</h3>
+          <p class="text-cream/40 text-sm mb-4">스타일링 & 레이아웃</p>
+          <div class="h-1 rounded-full bg-cream/10 overflow-hidden">
+            <div class="h-full bg-orange rounded-full" style="width:65%"></div>
+          </div>
+        </div>
+        <div class="card-hover group p-6 rounded-3xl bg-forest-800 border border-cream/10 hover:border-orange/40 transition-all">
+          <div class="text-4xl mb-4">🎬</div>
+          <h3 class="font-bold text-cream text-lg mb-1">YouTube 제작</h3>
+          <p class="text-cream/40 text-sm mb-4">촬영 · 편집 · 기획</p>
+          <div class="h-1 rounded-full bg-cream/10 overflow-hidden">
+            <div class="h-full bg-orange rounded-full" style="width:85%"></div>
+          </div>
+        </div>
+        <div class="card-hover group p-6 rounded-3xl bg-forest-800 border border-cream/10 hover:border-orange/40 transition-all">
+          <div class="text-4xl mb-4">✍️</div>
+          <h3 class="font-bold text-cream text-lg mb-1">블로그 글쓰기</h3>
+          <p class="text-cream/40 text-sm mb-4">기사 · 리뷰 · 에세이</p>
+          <div class="h-1 rounded-full bg-cream/10 overflow-hidden">
+            <div class="h-full bg-orange rounded-full" style="width:80%"></div>
+          </div>
+        </div>
+        <div class="card-hover group p-6 rounded-3xl bg-forest-800 border border-cream/10 hover:border-orange/40 transition-all">
+          <div class="text-4xl mb-4">💡</div>
+          <h3 class="font-bold text-cream text-lg mb-1">스토리텔링</h3>
+          <p class="text-cream/40 text-sm mb-4">기획 · 구성 · 전달</p>
+          <div class="h-1 rounded-full bg-cream/10 overflow-hidden">
+            <div class="h-full bg-orange rounded-full" style="width:78%"></div>
+          </div>
+        </div>
+        <div class="card-hover group p-6 rounded-3xl bg-forest-800 border border-cream/10 hover:border-orange/40 transition-all">
+          <div class="text-4xl mb-4">📱</div>
+          <h3 class="font-bold text-cream text-lg mb-1">SNS 운영</h3>
+          <p class="text-cream/40 text-sm mb-4">채널 관리 · 소통</p>
+          <div class="h-1 rounded-full bg-cream/10 overflow-hidden">
+            <div class="h-full bg-orange rounded-full" style="width:75%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── PROJECTS ───── -->
+  <section id="projects" class="py-28 px-6 md:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <p class="text-orange font-semibold tracking-widest text-xs uppercase mb-4">Portfolio</p>
+          <h2 class="font-display font-black text-4xl md:text-5xl text-cream leading-tight">콘텐츠 &<br/>프로젝트</h2>
+        </div>
+        <p class="text-cream/50 max-w-xs">직접 만들고 운영하는 채널과 공간들</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- YouTube -->
+        <div class="card-hover reveal rounded-3xl overflow-hidden bg-forest-700 border border-cream/10 group">
+          <div class="h-52 bg-gradient-to-br from-red-900/60 to-red-700/30 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-500/30 text-red-300 text-xs font-semibold border border-red-400/30">YouTube</div>
+            <div class="text-7xl group-hover:scale-110 transition-transform duration-300">▶️</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-cream text-xl mb-2">유튜브 채널</h3>
+            <p class="text-cream/50 text-sm leading-relaxed mb-5">일상 브이로그, 정보 콘텐츠 등 다양한 주제의 영상을 꾸준히 업로드하고 있습니다.</p>
+            <a href="#contact" class="inline-flex items-center gap-1 text-orange text-sm font-semibold hover:gap-2 transition-all">채널 보기 <span>→</span></a>
+          </div>
+        </div>
+
+        <!-- Blog -->
+        <div class="card-hover reveal rounded-3xl overflow-hidden bg-forest-700 border border-cream/10 group" style="transition-delay:.1s">
+          <div class="h-52 bg-gradient-to-br from-green-900/60 to-teal-700/30 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-green-500/30 text-green-300 text-xs font-semibold border border-green-400/30">Blog</div>
+            <div class="text-7xl group-hover:scale-110 transition-transform duration-300">📝</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-cream text-xl mb-2">블로그</h3>
+            <p class="text-cream/50 text-sm leading-relaxed mb-5">생각과 경험을 글로 기록하는 공간. 리뷰, 에세이, 일상 이야기를 씁니다.</p>
+            <a href="#contact" class="inline-flex items-center gap-1 text-orange text-sm font-semibold hover:gap-2 transition-all">블로그 보기 <span>→</span></a>
+          </div>
+        </div>
+
+        <!-- This Website -->
+        <div class="card-hover reveal rounded-3xl overflow-hidden bg-orange/15 border border-orange/30 group" style="transition-delay:.2s">
+          <div class="h-52 bg-gradient-to-br from-orange/30 to-orange/10 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-orange/30 text-orange text-xs font-semibold border border-orange/40">HTML/CSS</div>
+            <div class="text-7xl group-hover:scale-110 transition-transform duration-300">💻</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-cream text-xl mb-2">이 웹사이트</h3>
+            <p class="text-cream/50 text-sm leading-relaxed mb-5">HTML, CSS, Tailwind CSS로 직접 만든 개인 프로필 사이트입니다.</p>
+            <span class="text-cream/30 text-sm font-semibold">지금 보고 있는 중 ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── CONTACT ───── -->
+  <section id="contact" class="py-28 px-6 md:px-10 bg-forest-950 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange/8 rounded-full blur-[100px]"></div>
+    </div>
+    <div class="max-w-3xl mx-auto text-center relative z-10 reveal">
+      <p class="text-orange font-semibold tracking-widest text-xs uppercase mb-4">Contact</p>
+      <h2 class="font-display font-black text-4xl md:text-6xl text-cream mb-5">
+        같이<br/><span class="text-orange">만들어요</span>
+      </h2>
+      <p class="text-cream/50 text-lg mb-12">
+        협업 제안, 문의, 또는 그냥 안녕 인사도 환영해요 :)
+      </p>
+
+      <a href="mailto:inaekwon1@gmail.com"
+         class="inline-flex items-center gap-4 px-10 py-5 bg-orange text-white rounded-full text-lg font-bold hover:bg-orange/90 transition shadow-2xl shadow-orange/30 group">
+        <span>inaekwon1@gmail.com</span>
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+      </a>
+
+      <p class="mt-8 text-cream/30 text-sm">이메일로 연락 주시면 빠르게 답변드릴게요.</p>
+    </div>
+  </section>
+
+  <!-- ───── FOOTER ───── -->
+  <footer class="py-8 px-6 border-t border-cream/5 text-center">
+    <p class="text-cream/30 text-sm">
+      © 2026 <span class="text-cream/50 font-medium">권마인</span> · 구름미디어 대표 · Made with HTML & CSS
+    </p>
+  </footer>
+
+  <!-- ───── JS ───── -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('bg-forest-900/90', 'backdrop-blur-md', 'border-b', 'border-cream/5');
+      } else {
+        navbar.classList.remove('bg-forest-900/90', 'backdrop-blur-md', 'border-b', 'border-cream/5');
+      }
+    });
+
+    document.getElementById('menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
